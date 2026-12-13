@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit device</h1>
+
+<form class="form-card" method="post">
+
+    <label>
+        Device name *
+        <input
+            name="name"
+            required
+            value="{{ device.name }}"
+        >
+    </label>
+
+    <label>
+        IP address *
+        <input
+            name="ip_address"
+            required
+            value="{{ device.ip_address }}"
+        >
+    </label>
+
+    <label>
+        Device type *
+        <select name="device_type">
+
+            {% for x in ["Router","Switch","Firewall","Access Point","Server"] %}
+
+                <option {% if device.device_type == x %}selected{% endif %}>
+                    {{ x }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+    </label>
+
+    <label>
+        Location
+        <input
+            name="location"
+            value="{{ device.location or '' }}"
+        >
+    </label>
+
+    <label>
+        Status
+        <select name="status">
+
+            {% for x in ["Active","Maintenance","Inactive"] %}
+
+                <option {% if device.status == x %}selected{% endif %}>
+                    {{ x }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+    </label>
+
+    <div class="actions">
+        <button>Update device</button>
+
+        <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

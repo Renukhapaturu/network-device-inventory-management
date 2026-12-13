@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Add a device</h1>
+
+<form class="form-card" method="post">
+
+    <label>
+        Device name *
+        <input
+            name="name"
+            required
+            placeholder="Branch-Router-01"
+        >
+    </label>
+
+    <label>
+        IP address *
+        <input
+            name="ip_address"
+            required
+            placeholder="192.168.1.10"
+        >
+    </label>
+
+    <label>
+        Device type *
+        <select name="device_type" required>
+            <option value="">Choose type</option>
+
+            {% for x in ["Router","Switch","Firewall","Access Point","Server"] %}
+                <option>{{ x }}</option>
+            {% endfor %}
+
+        </select>
+    </label>
+
+    <label>
+        Location
+        <input
+            name="location"
+            placeholder="Bangalore Office"
+        >
+    </label>
+
+    <label>
+        Status
+        <select name="status">
+            <option>Active</option>
+            <option>Maintenance</option>
+            <option>Inactive</option>
+        </select>
+    </label>
+
+    <div class="actions">
+        <button>Save device</button>
+        <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}
